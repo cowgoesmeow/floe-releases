@@ -10,7 +10,7 @@ Supported target: **Linux x86-64 with glibc**. In `mise.toml`, add the following
 
 ```toml
 [tools]
-"github:cowgoesmeow/floe-releases" = { version = "0.3.0-privfloe.1", asset_pattern = "floe-linux-x64.tar.gz", os = ["linux/x64"] }
+"github:cowgoesmeow/floe-releases" = { version = "0.3.0-privfloe.2", asset_pattern = "floe-linux-x64.tar.gz", os = ["linux/x64"] }
 ```
 
 ```sh
