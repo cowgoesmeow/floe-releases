@@ -6,30 +6,29 @@ The fork changes the compiler and type checker, TypeScript interoperability, Jav
 
 ## Install with mise
 
-Supported target: **Linux x86-64 with glibc**. In `mise.toml`, add the following entry to `[tools]`:
-
-```toml
-[tools]
-"github:cowgoesmeow/floe-releases" = { version = "0.3.0-privfloe.2", asset_pattern = "floe-linux-x64.tar.gz", os = ["linux/x64"] }
-```
+Supported targets: **Linux x64 and ARM64 (glibc)** and **Windows x64**. In the project directory, pin the CLI with [mise](https://mise.jdx.dev/):
 
 ```sh
-mise install
+mise use github:cowgoesmeow/floe-releases@0.4.0-privfloe.3
 mise exec -- floe --version
 ```
 
-Pin the version in your project and commit `mise.lock` if you use lockfiles. The executable is `floe`, not `floe-releases`. A server that only runs precompiled JavaScript does not need the compiler.
+Commit `mise.toml` and, if used, `mise.lock`. On another machine run `mise install`. To roll back, run `mise use` again with the previous version. The executable is `floe`, not `floe-releases`. A server that only runs precompiled JavaScript does not need the compiler.
 
 ## Manual installation
 
-Download `floe-linux-x64.tar.gz` and `SHA256SUMS` from the [same release](https://github.com/cowgoesmeow/floe-releases/releases). GitHub's automatic source archives contain this distribution repository, not the compiler.
+Download your archive and `SHA256SUMS` from the [same release](https://github.com/cowgoesmeow/floe-releases/releases). GitHub's automatic source archives contain this distribution repository, not the compiler.
+
+On Linux, use `floe-linux-x64.tar.gz` or substitute `floe-linux-arm64.tar.gz` on ARM64:
 
 ```sh
-sha256sum -c SHA256SUMS
+sha256sum --check --ignore-missing SHA256SUMS
 tar -xzf floe-linux-x64.tar.gz
 install -Dm755 floe "$HOME/.local/bin/floe"
 "$HOME/.local/bin/floe" --version
 ```
+
+On Windows x64, compare `Get-FileHash .\floe-windows-x64.zip -Algorithm SHA256` in PowerShell with the matching entry in `SHA256SUMS`. Extract the ZIP and add the directory containing `floe.exe` to `PATH`.
 
 ## License and attribution
 
